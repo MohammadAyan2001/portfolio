@@ -1,0 +1,424 @@
+<div [class]="themeClass()" class="portfolio-root">
+  @if (loading()) {
+    <div class="loading-screen">
+      <div class="loader-ring"></div>
+      <p class="loader-text">LOADING PORTFOLIO</p>
+    </div>
+  }
+
+  <canvas #particleCanvas class="particle-canvas"></canvas>
+
+  @if (showCursorGlow()) {
+    <div
+      class="cursor-glow"
+      [style.left.px]="cursorX()"
+      [style.top.px]="cursorY()"
+    ></div>
+  }
+
+  <div class="scroll-progress" [style.width.%]="scrollProgress()"></div>
+
+  <header class="top-nav">
+    <div class="container-portfolio nav-inner">
+      <button (click)="scrollToSection('home')" class="brand">
+        <span class="brand-name">Mohammad Ayan</span>
+        <span class="brand-tag">Backend Java Developer</span>
+      </button>
+
+      <nav class="nav-links desktop-nav">
+        @for (item of navItems; track item.id) {
+          <button
+            (click)="scrollToSection(item.id)"
+            class="nav-btn"
+            [class.active]="activeSection() === item.id"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </nav>
+
+      <div class="nav-actions">
+        <button (click)="toggleTheme()" class="theme-btn">{{ darkMode() ? 'Light' : 'Dark' }}</button>
+        <button (click)="toggleMenu()" class="menu-btn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <div class="mobile-menu container-portfolio">
+        @for (item of navItems; track item.id) {
+          <button (click)="scrollToSection(item.id)" class="mobile-menu-btn">{{ item.label }}</button>
+        }
+      </div>
+    }
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="hero-bg"></div>
+      <div class="container-portfolio hero-grid">
+        <div class="hero-content">
+          <h1 data-hero-item class="hero-title">Mohammad Ayan</h1>
+          <p data-hero-item class="hero-role">Backend Java Developer</p>
+
+          <div data-hero-item class="typing-row">
+            <span class="typing-text">{{ roleText() }}</span>
+            <span class="typing-cursor"></span>
+          </div>
+
+          <p data-hero-item class="hero-summary">
+            Backend Engineer with 2 years of experience in scalable Spring Boot microservices, Kafka-driven workflows, Redis caching,
+            concurrency handling, and distributed systems architecture.
+          </p>
+
+          <div data-hero-item class="hero-cta">
+            <button (click)="scrollToSection('projects')" class="primary-btn">View Projects</button>
+            <a href="/MohdAyan.pdf" download class="secondary-btn">Download Resume</a>
+            <button (click)="scrollToSection('contact')" class="secondary-btn">Contact Me</button>
+            <a [href]="socialLinks.github" target="_blank" rel="noopener" class="secondary-btn">GitHub Profile</a>
+            <a [href]="socialLinks.leetcode" target="_blank" rel="noopener" class="secondary-btn">LeetCode Profile</a>
+          </div>
+        </div>
+
+        <div class="hero-panel glass-panel" data-stagger-group>
+          <p class="panel-label">Backend Snapshot</p>
+          <div class="metric-grid">
+            <div data-stagger-item class="metric-card">
+              <p>Experience</p>
+              <h4>2+ Years</h4>
+            </div>
+            <div data-stagger-item class="metric-card">
+              <p>Framework</p>
+              <h4>Spring Boot</h4>
+            </div>
+            <div data-stagger-item class="metric-card">
+              <p>Events</p>
+              <h4>Kafka</h4>
+            </div>
+            <div data-stagger-item class="metric-card">
+              <p>Caching</p>
+              <h4>Redis</h4>
+            </div>
+          </div>
+          <div class="hero-chip-row">
+            <span>Microservices</span>
+            <span>Concurrency</span>
+            <span>Distributed Systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-block reveal">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>About</h2>
+          <p>
+            Backend Java Developer with 2 years of experience building scalable microservices using Spring Boot and REST APIs.
+            Experienced in event-driven systems with Apache Kafka and performance tuning using Redis caching.
+            Strong in concurrency, multithreading, distributed systems, and backend architecture.
+          </p>
+        </div>
+
+       <div class="about-layout">
+
+  <article class="glass-panel code-panel">
+  <p class="panel-label">About Me</p>
+
+  <div class="timeline-code">
+    <p>
+      Backend Engineer at Quick Thought Solution with expertise in
+      <span>Spring Boot</span>, <span>MongoDB</span>, <span>Redis</span>,
+      and <span>Kafka</span>.
+    </p>
+
+    <p>
+      Focused on scalable backend systems, API optimization,
+      clean architecture, and event-driven microservices.
+    </p>
+
+    <p>
+      Experienced in solving N+1 query issues, indexing strategies,
+      GZIP compression, and high-performance data flow design.
+    </p>
+  </div>
+</article>
+
+  <article class="glass-panel about-insights" data-stagger-group>
+    <p class="panel-label">Professional Highlights</p>
+
+    <div class="stats-grid">
+      @for (card of statCards; track card) {
+        <div data-stagger-item class="stat-card">
+          <p>{{ card }}</p>
+        </div>
+      }
+    </div>
+  </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section-block reveal">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p>Production-focused backend stack, architecture fundamentals, and engineering tools.</p>
+        </div>
+
+        <div class="skills-grid" data-stagger-group>
+          @for (group of skillGroups; track trackSkillGroup($index)) {
+            <article data-stagger-item class="skill-card">
+              <div class="card-head">
+                <h3>{{ group.title }}</h3>
+                <span>{{ group.icon }}</span>
+              </div>
+
+              <div class="skill-list">
+                @for (skill of group.skills; track trackSkill($index)) {
+                  <div class="skill-item">
+                    <div class="skill-row">
+                      <p>{{ skill.name }}</p>
+                      <span>{{ skill.level }}%</span>
+                    </div>
+                    <div class="skill-track">
+                      <div class="skill-fill" [style.width.%]="skill.level"></div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section-block reveal">
+      <div class="container-portfolio narrow">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <p>Backend Developer at Quick Thought Solution, July 2024 to Present.</p>
+        </div>
+
+        <article class="glass-panel experience-card">
+          <p class="panel-label">Quick Thought Solution</p>
+          <h3>Backend Developer</h3>
+          <p class="duration">July 2024 - Present</p>
+
+          <div class="experience-list" data-stagger-group>
+            @for (item of experienceItems; track item) {
+              <div data-stagger-item class="experience-item">
+                <span></span>
+                <p>{{ item }}</p>
+              </div>
+            }
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section-block reveal">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Scalable backend systems focused on reliability, throughput, and transaction safety.</p>
+        </div>
+
+        <div class="projects-grid" data-stagger-group>
+          @for (project of projects; track trackProject($index)) {
+            <article data-stagger-item class="project-card">
+              <h3>{{ project.title }}</h3>
+              <p class="project-description">{{ project.description }}</p>
+
+              <div class="badge-row">
+                @for (tech of project.stack; track tech) {
+                  <span>{{ tech }}</span>
+                }
+              </div>
+
+              <div class="feature-list">
+                @for (feature of project.features; track feature) {
+                  <p>{{ feature }}</p>
+                }
+              </div>
+
+              <a [href]="project.github" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-block reveal">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>Services</h2>
+          <p>I provide services to build modern, responsive, and production-ready static and dynamic websites.</p>
+        </div>
+
+        <div class="services-grid" data-stagger-group>
+          <article data-stagger-item class="service-card glass-panel">
+            <p class="panel-label">Static Website Development</p>
+            <h3>Fast, Responsive, Professional Landing Pages</h3>
+            <p>
+              I build premium static websites for portfolios, personal brands, and business showcases with clean UI,
+              modern design, and mobile-first responsiveness.
+            </p>
+          </article>
+
+          <article data-stagger-item class="service-card glass-panel">
+            <p class="panel-label">Dynamic Website Development</p>
+            <h3>Interactive Web Applications with Backend Integration</h3>
+            <p>
+              I develop dynamic web apps with scalable backend architecture, API integration, authentication flows,
+              and real-world business features for production usage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="github" class="section-block reveal">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>GitHub Live</h2>
+          <p>Dynamic GitHub profile insights, repositories, activity, contribution graph, and language usage.</p>
+        </div>
+
+        @if (githubLoading()) {
+          <div class="glass-panel loading-panel">
+            <div class="loader-ring"></div>
+          </div>
+        } @else {
+          <div class="github-layout">
+            <div class="left-col">
+              <article class="glass-panel github-profile">
+                @if (githubUser(); as user) {
+                  <div class="user-row">
+                    <img [src]="user.avatar_url" alt="GitHub avatar" />
+                    <div>
+                      <h3>{{ user.login }}</h3>
+                      <a [href]="user.html_url" target="_blank" rel="noopener">Open GitHub Profile</a>
+                    </div>
+                  </div>
+
+                  <div class="count-grid">
+                    <div><p>Repos</p><h4>{{ user.public_repos }}</h4></div>
+                    <div><p>Followers</p><h4>{{ user.followers }}</h4></div>
+                    <div><p>Following</p><h4>{{ user.following }}</h4></div>
+                  </div>
+                }
+              </article>
+
+              <article class="glass-panel">
+                <p class="panel-label">Language Usage</p>
+                <div class="lang-list">
+                  @for (lang of languageUsage(); track lang.name) {
+                    <div>
+                      <div class="skill-row"><p>{{ lang.name }}</p><span>{{ lang.percent }}%</span></div>
+                      <div class="skill-track"><div class="skill-fill" [style.width.%]="lang.percent"></div></div>
+                    </div>
+                  }
+                </div>
+              </article>
+
+              <article class="glass-panel">
+                <p class="panel-label">Recent Activity</p>
+                <div class="activity-list">
+                  @for (event of githubEvents(); track event.id) {
+                    <p><span>{{ event.type.replace('Event', '') }}</span> on {{ event.repo.name }}</p>
+                  }
+                </div>
+              </article>
+            </div>
+
+            <div class="right-col">
+              <article class="glass-panel">
+                <p class="panel-label">Contribution Graph</p>
+                <div class="graph-wrap">
+                  <img src="https://ghchart.rshah.org/22d3ee/MohammadAyan2001" alt="GitHub contribution graph" loading="lazy" />
+                </div>
+              </article>
+
+              <article class="glass-panel">
+                <p class="panel-label">Repositories</p>
+                <div class="repo-grid" data-stagger-group>
+                  @for (repo of githubRepos(); track repo.id) {
+                    <a data-stagger-item [href]="repo.html_url" target="_blank" rel="noopener" class="repo-card">
+                      <h4>{{ repo.name }}</h4>
+                      <p>{{ repo.description || 'Production-focused backend repository.' }}</p>
+                      <div><span>{{ repo.language || 'Code' }}</span><span>★ {{ repo.stargazers_count }}</span></div>
+                    </a>
+                  }
+                </div>
+              </article>
+
+              <article class="glass-panel">
+                <p class="panel-label">Activity Heat</p>
+                <div class="heat-grid">
+                  @for (activity of activityHeat(); track activity.date) {
+                    <div [style.opacity]="0.25 + activity.count * 0.18" [attr.title]="activity.date + ' : ' + activity.count + ' event(s)'"></div>
+                  }
+                </div>
+              </article>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="resume" class="section-block reveal">
+      <div class="container-portfolio narrow">
+        <div class="section-head">
+          <h2>Resume</h2>
+          <p>Download resume for backend engineering roles focused on scalable systems and distributed architecture.</p>
+        </div>
+
+        <div class="resume-layout">
+          <article class="glass-panel">
+            <h3>Backend Java Developer Resume</h3>
+            <p>
+              Covers Spring Boot microservices, Kafka event processing, Redis optimization, concurrent order workflows,
+              and distributed backend architecture.
+            </p>
+            <a href="/MohdAyan.pdf" download class="primary-btn">Download Resume</a>
+          </article>
+
+          <article class="glass-panel preview-card">
+            <p class="panel-label">Preview</p>
+            <pre>Mohammad Ayan
+Backend Java Developer
+
+- Spring Boot Microservices
+- Kafka + Redis Integration
+- Concurrency & Distributed Systems</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-block reveal contact-section">
+      <div class="container-portfolio">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Let’s build high-performance backend systems together.</p>
+        </div>
+
+        <div class="contact-layout">
+          <article class="glass-panel contact-info">
+            <div><p>Email</p><a [href]="socialLinks.email">mohammadayan9566&#64;gmail.com</a></div>
+            <div><p>Phone</p><a [href]="socialLinks.phone">+91 9936673360</a></div>
+            <div><p>LinkedIn</p><a [href]="socialLinks.linkedin" target="_blank" rel="noopener">linkedin.com/in/mohammad-ayan-0308a71a7</a></div>
+            <div><p>GitHub</p><a [href]="socialLinks.github" target="_blank" rel="noopener">github.com/MohammadAyan2001</a></div>
+            <div><p>LeetCode</p><a [href]="socialLinks.leetcode" target="_blank" rel="noopener">leetcode.com/u/MohammadAyan</a></div>
+            <div><p>Location</p><span>Hyderabad, Telangana</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
